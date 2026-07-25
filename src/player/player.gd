@@ -189,6 +189,10 @@ func _physics_process(delta):
 	
 	move_and_slide()
 	
+	# 限制在游戏边界内（800x600）
+	position.x = clamp(position.x, 20.0, 780.0)
+	position.y = clamp(position.y, 20.0, 580.0)
+	
 	if Input.is_action_just_pressed("ui_accept"):
 		shoot()
 	

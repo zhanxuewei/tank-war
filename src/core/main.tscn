@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://main_scene"]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://src/core/game.gd" id="1"]
 [ext_resource type="Script" path="res://src/ui/ui_updater.gd" id="2"]
@@ -11,23 +11,37 @@ position = Vector2(400, 300)
 
 [node name="UI" type="CanvasLayer" parent="."]
 
+[node name="SidebarBg" type="ColorRect" parent="UI"]
+color = Color(0.06, 0.06, 0.1, 0.85)
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 160.0
+offset_bottom = 600.0
+
+[node name="SidebarLine" type="ColorRect" parent="UI"]
+color = Color(0.3, 0.25, 0.1, 0.5)
+offset_left = 160.0
+offset_top = 0.0
+offset_right = 162.0
+offset_bottom = 600.0
+
 [node name="ScoreLabel" type="Label" parent="UI"]
-position = Vector2(20, 20)
+position = Vector2(15, 20)
 text = "Score: 0"
-font_size = 20
+font_size = 18
 
 [node name="LivesLabel" type="Label" parent="UI"]
-position = Vector2(20, 50)
+position = Vector2(15, 50)
 text = "Lives: 3"
-font_size = 20
+font_size = 18
 
 [node name="StarsLabel" type="Label" parent="UI"]
-position = Vector2(20, 80)
+position = Vector2(15, 80)
 text = "Stars: "
-font_size = 20
+font_size = 18
 
 [node name="LevelLabel" type="Label" parent="UI"]
-position = Vector2(350, 15)
+position = Vector2(160, 15)
 text = "第 1 关"
 font_size = 28
 horizontal_alignment = 1
@@ -47,9 +61,9 @@ font_size = 24
 horizontal_alignment = 1
 
 [node name="EnemyCountLabel" type="Label" parent="UI"]
-position = Vector2(650, 50)
+position = Vector2(660, 15)
 text = "Enemies: 0/0"
-font_size = 20
+font_size = 18
 horizontal_alignment = 2
 
 [node name="ComboLabel" type="Label" parent="UI"]
@@ -60,20 +74,21 @@ text = "🔥 连击"
 font_size = 28
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_colors/font_color = Color(1, 0.8, 0.2)
 
 [node name="BossHPBar" type="Panel" parent="UI"]
 visible = false
-position = Vector2(150, 70)
-size = Vector2(500, 28)
+position = Vector2(260, 50)
+size = Vector2(400, 28)
+
+[node name="BossHPBarBg" type="ColorRect" parent="UI/BossHPBar"]
 color = Color(0.2, 0.05, 0.05, 0.8)
+offset_right = 500.0
+offset_bottom = 28.0
 
 [node name="BossHPBarFill" type="ColorRect" parent="UI/BossHPBar"]
-color = Color(1.0, 0.1, 0.0)
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 498.0
-offset_bottom = 26.0
+color = Color(1.0, 0.1, 0.0, 1.0)
+position = Vector2(2, 2)
+size = Vector2(496, 24)
 
 [node name="BossHPLabel" type="Label" parent="UI/BossHPBar"]
 position = Vector2(0, 2)
@@ -82,7 +97,6 @@ text = "BOSS"
 font_size = 16
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_colors/font_color = Color(1, 1, 1)
 
 [node name="LevelCompleteLabel" type="Label" parent="UI"]
 visible = false
@@ -111,7 +125,7 @@ position = Vector2(250, 160)
 text = "VICTORY!"
 font_size = 36
 
-[node name="UpgradePanel" type="Panel" parent="UI"]
+[node name="UpgradePanel" type="ColorRect" parent="UI"]
 visible = false
 position = Vector2(150, 120)
 size = Vector2(500, 360)
@@ -131,7 +145,7 @@ text = "可用分数: 0"
 font_size = 16
 horizontal_alignment = 1
 
-[node name="Upgrade1" type="Panel" parent="UI/UpgradePanel"]
+[node name="Upgrade1" type="ColorRect" parent="UI/UpgradePanel"]
 position = Vector2(30, 95)
 size = Vector2(440, 40)
 color = Color(0.2, 0.2, 0.3, 0.8)
@@ -156,7 +170,7 @@ position = Vector2(280, 8)
 text = "费用: 500"
 font_size = 16
 
-[node name="Upgrade2" type="Panel" parent="UI/UpgradePanel"]
+[node name="Upgrade2" type="ColorRect" parent="UI/UpgradePanel"]
 position = Vector2(30, 140)
 size = Vector2(440, 40)
 color = Color(0.2, 0.2, 0.3, 0.8)
@@ -181,7 +195,7 @@ position = Vector2(280, 8)
 text = "费用: 300"
 font_size = 16
 
-[node name="Upgrade3" type="Panel" parent="UI/UpgradePanel"]
+[node name="Upgrade3" type="ColorRect" parent="UI/UpgradePanel"]
 position = Vector2(30, 185)
 size = Vector2(440, 40)
 color = Color(0.2, 0.2, 0.3, 0.8)
@@ -206,7 +220,7 @@ position = Vector2(280, 8)
 text = "费用: 400"
 font_size = 16
 
-[node name="Upgrade4" type="Panel" parent="UI/UpgradePanel"]
+[node name="Upgrade4" type="ColorRect" parent="UI/UpgradePanel"]
 position = Vector2(30, 230)
 size = Vector2(440, 40)
 color = Color(0.2, 0.2, 0.3, 0.8)
@@ -231,7 +245,7 @@ position = Vector2(280, 8)
 text = "费用: 300"
 font_size = 16
 
-[node name="Upgrade5" type="Panel" parent="UI/UpgradePanel"]
+[node name="Upgrade5" type="ColorRect" parent="UI/UpgradePanel"]
 position = Vector2(30, 275)
 size = Vector2(440, 40)
 color = Color(0.2, 0.2, 0.3, 0.8)
@@ -263,10 +277,10 @@ text = "按 Enter/空格 继续下一关"
 font_size = 14
 horizontal_alignment = 1
 
-[node name="BuildMenu" type="Panel" parent="UI"]
+[node name="BuildMenu" type="ColorRect" parent="UI"]
 visible = false
-position = Vector2(550, 150)
-size = Vector2(230, 280)
+position = Vector2(610, 120)
+size = Vector2(180, 280)
 color = Color(0.1, 0.1, 0.15, 0.9)
 
 [node name="TitleLabel" type="Label" parent="UI/BuildMenu"]
@@ -283,7 +297,7 @@ text = "选建筑按1-3, 空格放置"
 font_size = 11
 horizontal_alignment = 1
 
-[node name="Build1" type="Panel" parent="UI/BuildMenu"]
+[node name="Build1" type="ColorRect" parent="UI/BuildMenu"]
 position = Vector2(15, 65)
 size = Vector2(200, 55)
 color = Color(0.2, 0.3, 0.5, 0.8)
@@ -308,7 +322,7 @@ position = Vector2(8, 28)
 text = "500"
 font_size = 12
 
-[node name="Build2" type="Panel" parent="UI/BuildMenu"]
+[node name="Build2" type="ColorRect" parent="UI/BuildMenu"]
 position = Vector2(15, 128)
 size = Vector2(200, 55)
 color = Color(0.2, 0.3, 0.5, 0.8)
@@ -333,7 +347,7 @@ position = Vector2(8, 28)
 text = "300"
 font_size = 12
 
-[node name="Build3" type="Panel" parent="UI/BuildMenu"]
+[node name="Build3" type="ColorRect" parent="UI/BuildMenu"]
 position = Vector2(15, 191)
 size = Vector2(200, 55)
 color = Color(0.2, 0.3, 0.5, 0.8)
@@ -366,7 +380,7 @@ font_size = 12
 horizontal_alignment = 1
 
 [node name="ControlsHint" type="Label" parent="UI"]
-position = Vector2(400, 575)
+position = Vector2(480, 575)
 text = "WASD/方向键:移动  空格/回车:射击  B:建筑  Esc:暂停  R:重新开始"
 font_size = 11
 horizontal_alignment = 1

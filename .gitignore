@@ -1,0 +1,17 @@
+# Godot editor cache
+.godot/
+
+# IDE settings
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
+
+# Test files
+*_test.tscn
+*_test.gd

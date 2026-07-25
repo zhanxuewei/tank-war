@@ -19,92 +19,189 @@ func build_menu():
 	
 	state = "menu"
 	
-	# 背景
+	# 深色渐变背景
 	var bg = ColorRect.new()
-	bg.color = Color(0.05, 0.05, 0.1)
+	bg.color = Color(0.03, 0.03, 0.08)
 	bg.offset_left = 0
 	bg.offset_top = 0
 	bg.offset_right = 800
 	bg.offset_bottom = 600
 	add_child(bg)
 	
-	# 网格背景
-	for x in range(0, 801, 40):
+	# 顶部光晕
+	var glow_top = ColorRect.new()
+	glow_top.color = Color(0.2, 0.1, 0.0, 0.15)
+	glow_top.offset_left = 100
+	glow_top.offset_top = 0
+	glow_top.offset_right = 700
+	glow_top.offset_bottom = 200
+	add_child(glow_top)
+	
+	# 底部光晕
+	var glow_bottom = ColorRect.new()
+	glow_bottom.color = Color(0.0, 0.1, 0.2, 0.1)
+	glow_bottom.offset_left = 200
+	glow_bottom.offset_top = 400
+	glow_bottom.offset_right = 600
+	glow_bottom.offset_bottom = 600
+	add_child(glow_bottom)
+	
+	# 网格背景（更淡）
+	for x in range(0, 801, 50):
 		var line = ColorRect.new()
-		line.color = Color(0.1, 0.1, 0.15)
+		line.color = Color(0.12, 0.12, 0.18)
 		line.size = Vector2(1, 600)
 		line.position = Vector2(x, 0)
 		add_child(line)
-	for y in range(0, 601, 40):
+	for y in range(0, 601, 50):
 		var line = ColorRect.new()
-		line.color = Color(0.1, 0.1, 0.15)
+		line.color = Color(0.12, 0.12, 0.18)
 		line.size = Vector2(800, 1)
 		line.position = Vector2(0, y)
 		add_child(line)
 	
+	# 标题背景装饰条
+	var title_line = ColorRect.new()
+	title_line.color = Color(1.0, 0.7, 0.2, 0.3)
+	title_line.offset_left = 150
+	title_line.offset_top = 155
+	title_line.offset_right = 650
+	title_line.offset_bottom = 157
+	add_child(title_line)
+	
 	# 标题
 	var title = Label.new()
 	title.text = "坦 克 大 战"
-	title.position = Vector2(100, 80)
-	title.size = Vector2(600, 80)
+	title.position = Vector2(100, 60)
+	title.size = Vector2(600, 90)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 64)
-	title.add_theme_color_override("font_color", Color(1.0, 0.7, 0.2))
+	title.add_theme_font_size_override("font_size", 72)
+	title.add_theme_color_override("font_color", Color(1.0, 0.75, 0.2))
 	add_child(title)
 	
-	# 副标题 /版本
+	# 标题阴影
+	var title_shadow = Label.new()
+	title_shadow.text = "坦 克 大 战"
+	title_shadow.position = Vector2(102, 62)
+	title_shadow.size = Vector2(600, 90)
+	title_shadow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_shadow.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title_shadow.add_theme_font_size_override("font_size", 72)
+	title_shadow.add_theme_color_override("font_color", Color(0.0, 0.0, 0.0, 0.5))
+	add_child(title_shadow)
+	
+	# 副标题
 	var subtitle = Label.new()
-	subtitle.text = "TANK BATTLE"
-	subtitle.position = Vector2(200, 145)
-	subtitle.size = Vector2(400, 30)
+	subtitle.text = "⚔  TANK BATTLE  ⚔"
+	subtitle.position = Vector2(200, 140)
+	subtitle.size = Vector2(400, 25)
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	subtitle.add_theme_font_size_override("font_size", 18)
-	subtitle.add_theme_color_override("font_color", Color(0.6, 0.6, 0.6))
+	subtitle.add_theme_font_size_override("font_size", 16)
+	subtitle.add_theme_color_override("font_color", Color(0.7, 0.7, 0.7))
 	add_child(subtitle)
 	
-	# 坦克装饰
-	var tank_demo = ColorRect.new()
-	tank_demo.color = Color(0.2, 0.8, 0.2)
-	tank_demo.position = Vector2(360, 190)
-	tank_demo.size = Vector2(80, 60)
-	add_child(tank_demo)
+	# 坦克装饰 — 更精致的绘制
+	# 车身
+	var tank_body = ColorRect.new()
+	tank_body.color = Color(0.15, 0.6, 0.15)
+	tank_body.position = Vector2(350, 185)
+	tank_body.size = Vector2(100, 65)
+	add_child(tank_body)
 	
-	var turret_demo = ColorRect.new()
-	turret_demo.color = Color(0.1, 0.6, 0.1)
-	turret_demo.position = Vector2(400, 195)
-	turret_demo.size = Vector2(50, 50)
-	add_child(turret_demo)
+	# 车身装饰线
+	var tank_stripe = ColorRect.new()
+	tank_stripe.color = Color(0.1, 0.4, 0.1)
+	tank_stripe.position = Vector2(350, 215)
+	tank_stripe.size = Vector2(100, 5)
+	add_child(tank_stripe)
 	
-	var cannon_demo = ColorRect.new()
-	cannon_demo.color = Color(0.3, 0.3, 0.3)
-	cannon_demo.position = Vector2(450, 215)
-	cannon_demo.size = Vector2(40, 10)
-	add_child(cannon_demo)
+	# 履带
+	for side_x in [345, 445]:
+		var track = ColorRect.new()
+		track.color = Color(0.15, 0.15, 0.15)
+		track.position = Vector2(side_x, 185)
+		track.size = Vector2(10, 65)
+		add_child(track)
+		# 履带纹路
+		for i in range(3):
+			var track_line = ColorRect.new()
+			track_line.color = Color(0.3, 0.3, 0.3)
+			track_line.position = Vector2(side_x + 2, 190 + i * 20)
+			track_line.size = Vector2(6, 8)
+			add_child(track_line)
 	
-	# 最高分
+	# 炮塔
+	var turret = ColorRect.new()
+	turret.color = Color(0.1, 0.5, 0.1)
+	turret.position = Vector2(395, 195)
+	turret.size = Vector2(40, 45)
+	add_child(turret)
+	
+	# 炮塔圆顶
+	var turret_dome = ColorRect.new()
+	turret_dome.color = Color(0.2, 0.7, 0.2)
+	turret_dome.position = Vector2(400, 200)
+	turret_dome.size = Vector2(30, 30)
+	add_child(turret_dome)
+	
+	# 炮管
+	var cannon = ColorRect.new()
+	cannon.color = Color(0.25, 0.25, 0.25)
+	cannon.position = Vector2(435, 213)
+	cannon.size = Vector2(45, 8)
+	add_child(cannon)
+	
+	# 炮口
+	var muzzle = ColorRect.new()
+	muzzle.color = Color(0.4, 0.4, 0.4)
+	muzzle.position = Vector2(475, 211)
+	muzzle.size = Vector2(8, 12)
+	add_child(muzzle)
+	
+	# 炮口火焰（装饰）
+	var muzzle_flash = ColorRect.new()
+	muzzle_flash.color = Color(1.0, 0.6, 0.0, 0.4)
+	muzzle_flash.position = Vector2(480, 208)
+	muzzle_flash.size = Vector2(12, 18)
+	add_child(muzzle_flash)
+	
+	# 最高分面板
+	var hs_bg = ColorRect.new()
+	hs_bg.color = Color(0.1, 0.1, 0.15, 0.8)
+	hs_bg.position = Vector2(260, 260)
+	hs_bg.size = Vector2(280, 30)
+	hs_bg.z_index = 0
+	add_child(hs_bg)
+	
 	var hs_label = Label.new()
-	hs_label.text = "最高分: " + str(Global.high_score)
-	hs_label.position = Vector2(250, 260)
-	hs_label.size = Vector2(300, 30)
+	hs_label.text = "🏆 最高分: " + str(Global.high_score)
+	hs_label.position = Vector2(260, 260)
+	hs_label.size = Vector2(280, 30)
 	hs_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hs_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	hs_label.add_theme_font_size_override("font_size", 16)
-	hs_label.add_theme_color_override("font_color", Color(0.8, 0.8, 0.3))
+	hs_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
 	add_child(hs_label)
 	
-	# 按钮：开始游戏
+	# 按钮
 	var start_btn = create_menu_button("开 始 游 戏", Vector2(250, 310), 28)
 	add_child(start_btn)
 	
-	# 按钮：难度选择
-	var diff_btn = create_menu_button("难度选择", Vector2(250, 370), 22)
+	var diff_btn = create_menu_button("难 度 选 择", Vector2(250, 370), 22)
 	add_child(diff_btn)
 	
-	# 按钮：操作说明
-	var ctrl_btn = create_menu_button("操作说明", Vector2(250, 420), 22)
+	var ctrl_btn = create_menu_button("操 作 说 明", Vector2(250, 420), 22)
 	add_child(ctrl_btn)
 	
-	# 当前难度显示
+	# 难度显示
+	var diff_bg = ColorRect.new()
+	diff_bg.color = Color(0.08, 0.08, 0.12, 0.6)
+	diff_bg.position = Vector2(150, 470)
+	diff_bg.size = Vector2(500, 25)
+	diff_bg.z_index = 0
+	add_child(diff_bg)
+	
 	var diff_label = Label.new()
 	diff_label.name = "DiffLabel"
 	var dc = Global.get_config()
@@ -112,6 +209,7 @@ func build_menu():
 	diff_label.position = Vector2(150, 470)
 	diff_label.size = Vector2(500, 25)
 	diff_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	diff_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	diff_label.add_theme_font_size_override("font_size", 14)
 	diff_label.add_theme_color_override("font_color", Color(0.7, 0.7, 0.7))
 	add_child(diff_label)
@@ -127,8 +225,16 @@ func build_menu():
 	add_child(bottom)
 
 func create_menu_button(text: String, pos: Vector2, font_size: int) -> Node:
+	# 按钮边框
+	var border = ColorRect.new()
+	border.color = Color(0.6, 0.5, 0.2, 0.6)
+	border.position = Vector2(pos.x - 2, pos.y - 2)
+	border.size = Vector2(304, 49)
+	border.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(border)
+	
 	var container = ColorRect.new()
-	container.color = Color(0.15, 0.15, 0.25, 0.9)
+	container.color = Color(0.12, 0.12, 0.22, 0.95)
 	container.position = pos
 	container.size = Vector2(300, 45)
 	container.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -146,9 +252,11 @@ func create_menu_button(text: String, pos: Vector2, font_size: int) -> Node:
 	# 悬停效果
 	container.mouse_entered.connect(func():
 		container.color = Color(0.25, 0.25, 0.4, 0.95)
+		border.color = Color(1.0, 0.8, 0.3, 0.8)
 	)
 	container.mouse_exited.connect(func():
-		container.color = Color(0.15, 0.15, 0.25, 0.9)
+		container.color = Color(0.12, 0.12, 0.22, 0.95)
+		border.color = Color(0.6, 0.5, 0.2, 0.6)
 	)
 	
 	# 点击处理
@@ -181,28 +289,56 @@ func show_difficulty_select():
 	await get_tree().process_frame
 	
 	var bg = ColorRect.new()
-	bg.color = Color(0.05, 0.05, 0.1)
+	bg.color = Color(0.03, 0.03, 0.08)
 	bg.offset_left = 0
 	bg.offset_top = 0
 	bg.offset_right = 800
 	bg.offset_bottom = 600
 	add_child(bg)
 	
+	# 光晕
+	var glow = ColorRect.new()
+	glow.color = Color(0.2, 0.1, 0.0, 0.12)
+	glow.offset_left = 150
+	glow.offset_top = 50
+	glow.offset_right = 650
+	glow.offset_bottom = 200
+	add_child(glow)
+	
+	# 标题装饰
+	var title_line = ColorRect.new()
+	title_line.color = Color(1.0, 0.7, 0.2, 0.3)
+	title_line.offset_left = 250
+	title_line.offset_top = 133
+	title_line.offset_right = 550
+	title_line.offset_bottom = 135
+	add_child(title_line)
+	
 	var title = Label.new()
-	title.text = "选择难度"
-	title.position = Vector2(150, 80)
-	title.size = Vector2(500, 60)
+	title.text = "选 择 难 度"
+	title.position = Vector2(150, 60)
+	title.size = Vector2(500, 70)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 42)
-	title.add_theme_color_override("font_color", Color(1.0, 0.7, 0.2))
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 44)
+	title.add_theme_color_override("font_color", Color(1.0, 0.75, 0.2))
 	add_child(title)
 	
 	var difficulties = ["简单", "普通", "困难"]
-	var y_start = 180
+	var y_start = 170
 	for i in range(3):
 		var dc = Global.difficulty_config[i]
+		
+		# 面板边框
+		var panel_border = ColorRect.new()
+		panel_border.color = Color(0.6, 0.5, 0.2, 0.4) if i == Global.difficulty else Color(0.2, 0.2, 0.2, 0.3)
+		panel_border.position = Vector2(198, y_start + i * 80 - 2)
+		panel_border.size = Vector2(404, 69)
+		panel_border.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(panel_border)
+		
 		var panel = ColorRect.new()
-		panel.color = Color(0.12, 0.12, 0.2, 0.9) if i != Global.difficulty else Color(0.2, 0.35, 0.2, 0.9)
+		panel.color = Color(0.12, 0.12, 0.2, 0.9) if i != Global.difficulty else Color(0.15, 0.3, 0.15, 0.9)
 		panel.position = Vector2(200, y_start + i * 80)
 		panel.size = Vector2(400, 65)
 		panel.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -235,9 +371,11 @@ func show_difficulty_select():
 		panel.mouse_entered.connect(func(idx=i):
 			if idx != Global.difficulty:
 				panel.color = Color(0.2, 0.2, 0.35, 0.95)
+				panel_border.color = Color(0.8, 0.7, 0.3, 0.5)
 		)
 		panel.mouse_exited.connect(func(idx=i):
-			panel.color = Color(0.12, 0.12, 0.2, 0.9) if idx != Global.difficulty else Color(0.2, 0.35, 0.2, 0.9)
+			panel.color = Color(0.12, 0.12, 0.2, 0.9) if idx != Global.difficulty else Color(0.15, 0.3, 0.15, 0.9)
+			panel_border.color = Color(0.6, 0.5, 0.2, 0.4) if idx == Global.difficulty else Color(0.2, 0.2, 0.2, 0.3)
 		)
 		panel.gui_input.connect(func(event, idx=i):
 			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -248,8 +386,13 @@ func show_difficulty_select():
 		add_child(panel)
 	
 	# 返回按钮
-	var back_btn = create_menu_button("返 回", Vector2(250, 480), 22)
+	var back_btn = create_menu_button("返 回", Vector2(250, 490), 22)
 	add_child(back_btn)
+
+func _unhandled_input(event: InputEvent):
+	if event.is_action_pressed("ui_cancel") and state == "controls":
+		build_menu()
+		get_viewport().set_input_as_handled()
 
 func show_controls():
 	state = "controls"
@@ -346,9 +489,20 @@ func show_controls():
 		
 		y += 26
 	
-	# 返回按钮
-	var back_btn = create_menu_button("返回菜单", Vector2(250, y + 20), 22)
+	# 返回按钮（固定在可见位置）
+	if y + 20 > 520:
+		y = 520
+	var back_btn = create_menu_button("返回菜单", Vector2(250, y + 10), 22)
 	add_child(back_btn)
+	
+	# ESC 返回提示
+	var esc_hint = Label.new()
+	esc_hint.text = "按 ESC 返回"
+	esc_hint.position = Vector2(680, 570)
+	esc_hint.size = Vector2(110, 20)
+	esc_hint.add_theme_font_size_override("font_size", 12)
+	esc_hint.add_theme_color_override("font_color", Color(0.5, 0.5, 0.5))
+	add_child(esc_hint)
 
 func select_difficulty(text: String):
 	match text:

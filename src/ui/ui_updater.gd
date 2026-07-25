@@ -19,6 +19,8 @@ var game: Node2D = null
 @onready var boss_hp_label: Label = $"../BossHPBar/BossHPLabel"
 
 func _ready():
+	# 父节点 Main 可能还没完成 _ready()，延迟一帧获取 game
+	await get_tree().process_frame
 	game = get_tree().get_first_node_in_group("game")
 	
 	if game:
@@ -29,6 +31,7 @@ func _ready():
 		game.combo_updated.connect(_on_combo_updated)
 		game.boss_hp_updated.connect(_on_boss_hp_updated)
 		game.boss_defeated.connect(_on_boss_defeated)
+		game.enemy_killed.connect(_on_enemy_killed)
 	
 	update_ui()
 
@@ -152,6 +155,10 @@ func _on_boss_hp_updated(current_hp: int, max_hp: int):
 func _on_boss_defeated():
 	if boss_hp_bar:
 		boss_hp_bar.visible = false
+
+func _on_enemy_killed(killed: int, total: int):
+	if enemy_count_label:
+		enemy_count_label.text = "Enemies: " + str(killed) + "/" + str(total)
 		restart_hint_label.visible = true
 
 func show_pause(paused: bool):

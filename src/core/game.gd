@@ -122,65 +122,106 @@ enum WallType { BRICK, STONE, STEEL, FORTIFIED }
 # wall_type: 0=砖墙, 1=石墙, 2=钢墙
 var level_maps: Array = [
 	{
-		"name": "第1关",
-		"enemies": [EnemyType.BASIC, EnemyType.BASIC, EnemyType.BASIC, EnemyType.FAST, EnemyType.BASIC, EnemyType.FAST, EnemyType.BASIC, EnemyType.BASIC, EnemyType.FAST],
+		"name": "第1关 · 训练场",
+		"enemies": [EnemyType.BASIC, EnemyType.BASIC, EnemyType.FAST, EnemyType.BASIC, EnemyType.FAST, EnemyType.BASIC, EnemyType.FAST, EnemyType.BASIC, EnemyType.FAST],
 		"spawn_interval": 3.0,
-		"max_on_screen": 4,
+		"max_on_screen": 3,
 		"walls": [
-			[200, 200, 0], [400, 200, 0], [600, 200, 0],
-			[200, 400, 0], [400, 400, 0], [600, 400, 0],
-			[300, 300, 0], [500, 300, 0]
+			# 中央十字走廊 — 开阔布局，砖墙为主
+			[300, 200, 0], [500, 200, 0],
+			[300, 400, 0], [500, 400, 0],
+			[200, 300, 0], [400, 300, 0], [600, 300, 0],
+			# 两侧掩护
+			[100, 150, 0], [700, 150, 0],
+			[100, 450, 0], [700, 450, 0],
+			# 中部散点
+			[200, 100, 0], [600, 100, 0],
+			[200, 500, 0], [600, 500, 0],
 		]
 	},
 	{
-		"name": "第2关",
-		"enemies": [EnemyType.BASIC, EnemyType.FAST, EnemyType.BASIC, EnemyType.FAST, EnemyType.ARMORED, EnemyType.BASIC, EnemyType.FAST, EnemyType.ARMORED, EnemyType.FAST, EnemyType.BASIC, EnemyType.FAST, EnemyType.BASIC, EnemyType.FAST, EnemyType.ARMORED],
+		"name": "第2关 · 堡垒",
+		"enemies": [EnemyType.BASIC, EnemyType.FAST, EnemyType.ARMORED, EnemyType.FAST, EnemyType.BASIC, EnemyType.ARMORED, EnemyType.FAST, EnemyType.BASIC, EnemyType.FAST, EnemyType.ARMORED, EnemyType.FAST, EnemyType.BASIC, EnemyType.ARMORED, EnemyType.FAST],
 		"spawn_interval": 2.8,
 		"max_on_screen": 4,
 		"walls": [
-			[150, 150, 0], [350, 150, 0], [550, 150, 0],
-			[150, 450, 0], [350, 450, 0], [550, 450, 0],
-			[250, 300, 0], [450, 300, 0],
-			[200, 200, 1], [600, 200, 1],
-			[200, 400, 0], [600, 400, 0]
+			# 外层石墙堡垒
+			[150, 150, 1], [350, 150, 1], [550, 150, 1],
+			[150, 450, 1], [350, 450, 1], [550, 450, 1],
+			# 内层砖墙
+			[250, 250, 0], [450, 250, 0],
+			[250, 350, 0], [450, 350, 0],
+			# 通道掩护
+			[200, 200, 0], [600, 200, 0],
+			[200, 400, 0], [600, 400, 0],
+			# 中心掩体
+			[400, 300, 1],
+			# 侧翼
+			[100, 300, 0], [700, 300, 0],
 		]
 	},
 	{
-		"name": "第3关",
-		"enemies": [EnemyType.FAST, EnemyType.ARMORED, EnemyType.FAST, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.FAST, EnemyType.ARMORED, EnemyType.BASIC, EnemyType.FAST, EnemyType.HEAVY, EnemyType.ARMORED, EnemyType.FAST, EnemyType.BASIC, EnemyType.ARMORED, EnemyType.FAST, EnemyType.HEAVY, EnemyType.FAST, EnemyType.ARMORED],
+		"name": "第3关 · 迷宫",
+		"enemies": [EnemyType.FAST, EnemyType.ARMORED, EnemyType.FAST, EnemyType.HEAVY, EnemyType.ARMORED, EnemyType.FAST, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.FAST, EnemyType.ARMORED, EnemyType.BASIC, EnemyType.HEAVY, EnemyType.FAST, EnemyType.ARMORED, EnemyType.FAST, EnemyType.HEAVY, EnemyType.ARMORED, EnemyType.FAST],
 		"spawn_interval": 2.5,
 		"max_on_screen": 5,
 		"walls": [
-			[100, 200, 0], [300, 200, 1], [500, 200, 1], [700, 200, 0],
-			[100, 400, 0], [300, 400, 1], [500, 400, 1], [700, 400, 0],
-			[200, 300, 0], [400, 300, 2], [600, 300, 0],
-			[350, 150, 0], [350, 450, 0], [550, 150, 0], [550, 450, 0]
+			# 迷宫通道 — 水平走廊
+			[200, 100, 0], [400, 100, 0], [600, 100, 0],
+			[200, 500, 0], [400, 500, 0], [600, 500, 0],
+			# 垂直走廊 — 石墙间隔
+			[100, 250, 1], [300, 250, 0], [500, 250, 1], [700, 250, 0],
+			[100, 350, 0], [300, 350, 1], [500, 350, 0], [700, 350, 1],
+			# 中央钢墙核心
+			[400, 200, 2], [400, 400, 2],
+			# 对角加固
+			[250, 200, 1], [550, 200, 1],
+			[250, 400, 1], [550, 400, 1],
 		]
 	},
 	{
-		"name": "第4关",
-		"enemies": [EnemyType.FAST, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.FAST, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.FAST, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.FAST, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.ARMORED, EnemyType.FAST, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.FAST],
+		"name": "第4关 · 钢铁要塞",
+		"enemies": [EnemyType.FAST, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.FAST, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.FAST, EnemyType.SNIPER, EnemyType.HEAVY, EnemyType.ARMORED, EnemyType.FAST, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.ARMORED, EnemyType.HEAVY],
 		"spawn_interval": 2.2,
 		"max_on_screen": 5,
 		"walls": [
-			[150, 150, 1], [250, 150, 0], [450, 150, 0], [550, 150, 1],
-			[150, 450, 1], [250, 450, 0], [450, 450, 0], [550, 450, 1],
-			[200, 300, 1], [300, 300, 2], [500, 300, 2], [600, 300, 1],
-			[350, 200, 0], [350, 400, 0], [550, 200, 0], [550, 400, 0],
-			[100, 300, 2], [700, 300, 2]
+			# 外层钢墙框架
+			[100, 100, 2], [300, 100, 1], [500, 100, 1], [700, 100, 2],
+			[100, 500, 2], [300, 500, 1], [500, 500, 1], [700, 500, 2],
+			# 中层防御线 — 石墙+钢墙混合
+			[200, 200, 1], [400, 200, 2], [600, 200, 1],
+			[200, 400, 1], [400, 400, 2], [600, 400, 1],
+			# 狙击手掩体
+			[150, 300, 1], [650, 300, 1],
+			# 中央堡垒
+			[350, 250, 2], [450, 250, 2],
+			[350, 350, 2], [450, 350, 2],
+			# 通道砖墙
+			[300, 150, 0], [500, 150, 0],
+			[300, 450, 0], [500, 450, 0],
 		]
 	},
 	{
-		"name": "第5关 - 最终决战",
-		"enemies": [EnemyType.HEAVY, EnemyType.HEAVY, EnemyType.ARMORED, EnemyType.SNIPER, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.FAST, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.HEAVY, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.HEAVY, EnemyType.BOSS],
+		"name": "第5关 · 最终决战",
+		"enemies": [EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.FAST, EnemyType.HEAVY, EnemyType.ARMORED, EnemyType.SNIPER, EnemyType.HEAVY, EnemyType.FAST, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.HEAVY, EnemyType.ARMORED, EnemyType.SNIPER, EnemyType.FAST, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.HEAVY, EnemyType.ARMORED, EnemyType.HEAVY, EnemyType.SNIPER, EnemyType.HEAVY, EnemyType.FAST, EnemyType.ARMORED, EnemyType.BOSS],
 		"spawn_interval": 1.8,
 		"max_on_screen": 6,
 		"walls": [
-			[100, 100, 1], [200, 100, 2], [400, 100, 2], [500, 100, 1], [700, 100, 1],
-			[100, 500, 1], [200, 500, 2], [400, 500, 2], [500, 500, 1], [700, 500, 1],
-			[250, 200, 1], [350, 200, 2], [450, 200, 2], [550, 200, 1],
-			[250, 400, 1], [350, 400, 2], [450, 400, 2], [550, 400, 1],
-			[300, 300, 2], [500, 300, 2]
+			# 四面钢墙 — 封闭竞技场
+			[100, 80, 2], [300, 80, 2], [500, 80, 2], [700, 80, 2],
+			[100, 520, 2], [300, 520, 2], [500, 520, 2], [700, 520, 2],
+			[80, 200, 2], [80, 400, 2],
+			[720, 200, 2], [720, 400, 2],
+			# 三层环形防御
+			[200, 200, 1], [400, 200, 2], [600, 200, 1],
+			[200, 300, 2], [600, 300, 2],
+			[200, 400, 1], [400, 400, 2], [600, 400, 1],
+			# 十字通道 — 砖墙
+			[300, 150, 0], [500, 150, 0],
+			[300, 450, 0], [500, 450, 0],
+			[150, 300, 0], [350, 300, 1], [450, 300, 1], [650, 300, 0],
+			# Boss 区域标记
+			[400, 120, 1], [400, 480, 1],
 		]
 	}
 ]
@@ -200,6 +241,7 @@ signal base_fortified_toggled(fortified: bool)
 signal combo_updated(combo: int, multiplier: int)
 signal boss_hp_updated(current_hp: int, max_hp: int)
 signal boss_defeated()
+signal enemy_killed(killed: int, total: int)
 
 func _ready():
 	add_to_group("game")
@@ -220,6 +262,31 @@ func _ready():
 	# 连击信号
 	combo_updated.connect(_on_combo_updated)
 	boss_defeated.connect(_on_boss_defeated)
+	
+	# 设置 UI 节点颜色（tscn 中无法直接设置 theme_override_colors）
+	var combo_label = get_node_or_null("UI/ComboLabel")
+	if combo_label:
+		combo_label.add_theme_color_override("font_color", Color(1, 0.8, 0.2))
+	var boss_hp_label = get_node_or_null("UI/BossHPBar/BossHPLabel")
+	if boss_hp_label:
+		boss_hp_label.add_theme_color_override("font_color", Color(1, 1, 1))
+	
+	# 设置 HUD 文字颜色
+	var score_label = get_node_or_null("UI/ScoreLabel")
+	if score_label:
+		score_label.add_theme_color_override("font_color", Color(0.3, 1.0, 0.3))
+	var lives_label = get_node_or_null("UI/LivesLabel")
+	if lives_label:
+		lives_label.add_theme_color_override("font_color", Color(1.0, 0.4, 0.4))
+	var stars_label = get_node_or_null("UI/StarsLabel")
+	if stars_label:
+		stars_label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.3))
+	var level_label = get_node_or_null("UI/LevelLabel")
+	if level_label:
+		level_label.add_theme_color_override("font_color", Color(1.0, 0.8, 0.2))
+	var enemy_count_label = get_node_or_null("UI/EnemyCountLabel")
+	if enemy_count_label:
+		enemy_count_label.add_theme_color_override("font_color", Color(0.8, 0.8, 0.8))
 
 func apply_difficulty():
 	var config = Global.get_config()
@@ -296,7 +363,7 @@ func cleanup_level():
 		player.queue_free()
 		player = null
 	for child in get_children():
-		if child.name in ["Enemy", "Obstacle", "Base", "PowerUp", "Bullet"]:
+		if child.name in ["Enemy", "Obstacle", "Base", "PowerUp", "Bullet", "Building"]:
 			child.queue_free()
 	enemies_alive = 0
 
@@ -597,6 +664,7 @@ func add_star():
 func kill_enemy(is_boss: bool = false):
 	enemies_alive -= 1
 	enemies_killed_in_level += 1
+	emit_signal("enemy_killed", enemies_killed_in_level, total_enemies)
 	
 	if is_boss:
 		boss_active = false
@@ -739,9 +807,9 @@ func respawn_player():
 	else:
 		spawn_player()
 
-func show_floating_score(pos: Vector2, points: int):
+func show_floating_score(pos: Vector2, points):
 	var label = Label.new()
-	label.text = "+" + str(points)
+	label.text = points if points is String else "+" + str(points)
 	label.position = pos - Vector2(20, 0)
 	label.z_index = 10
 	add_child(label)
@@ -884,6 +952,7 @@ func place_building():
 	
 	# 创建建筑
 	var building = StaticBody2D.new()
+	building.name = "Building"
 	building.set_script(building_script)
 	building.building_type = selected_building
 	building.position = player.position + Vector2(0, 40)  # 放在玩家前方

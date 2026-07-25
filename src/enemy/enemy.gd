@@ -122,6 +122,10 @@ func _physics_process(delta):
 	velocity = target_direction * speed
 	var collided = move_and_slide()
 	
+	# 限制在游戏边界内
+	position.x = clamp(position.x, 20.0, 780.0)
+	position.y = clamp(position.y, 20.0, 580.0)
+	
 	if collided:
 		choose_new_direction()
 	
@@ -198,6 +202,10 @@ func process_boss(delta):
 			velocity = side_dir * speed * 0.7
 		
 		move_and_slide()
+		
+		# 限制在游戏边界内
+		position.x = clamp(position.x, 20.0, 780.0)
+		position.y = clamp(position.y, 20.0, 580.0)
 		
 		# Boss 射击
 		boss_shoot()
