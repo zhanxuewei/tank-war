@@ -1,0 +1,376 @@
+[gd_scene load_steps=2 format=3 uid="uid://main_scene"]
+
+[ext_resource type="Script" path="res://src/core/game.gd" id="1"]
+[ext_resource type="Script" path="res://src/ui/ui_updater.gd" id="2"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(400, 300)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+position = Vector2(20, 20)
+text = "Score: 0"
+font_size = 20
+
+[node name="LivesLabel" type="Label" parent="UI"]
+position = Vector2(20, 50)
+text = "Lives: 3"
+font_size = 20
+
+[node name="StarsLabel" type="Label" parent="UI"]
+position = Vector2(20, 80)
+text = "Stars: "
+font_size = 20
+
+[node name="LevelLabel" type="Label" parent="UI"]
+position = Vector2(350, 15)
+text = "第 1 关"
+font_size = 28
+horizontal_alignment = 1
+
+[node name="GameOverLabel" type="Label" parent="UI"]
+visible = false
+position = Vector2(250, 250)
+text = "GAME OVER"
+font_size = 48
+horizontal_alignment = 1
+
+[node name="FinalScoreLabel" type="Label" parent="UI"]
+visible = false
+position = Vector2(320, 320)
+text = "Final Score: 0"
+font_size = 24
+horizontal_alignment = 1
+
+[node name="EnemyCountLabel" type="Label" parent="UI"]
+position = Vector2(650, 50)
+text = "Enemies: 0/0"
+font_size = 20
+horizontal_alignment = 2
+
+[node name="ComboLabel" type="Label" parent="UI"]
+visible = false
+position = Vector2(250, 100)
+size = Vector2(300, 40)
+text = "🔥 连击"
+font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 0.8, 0.2)
+
+[node name="BossHPBar" type="Panel" parent="UI"]
+visible = false
+position = Vector2(150, 70)
+size = Vector2(500, 28)
+color = Color(0.2, 0.05, 0.05, 0.8)
+
+[node name="BossHPBarFill" type="ColorRect" parent="UI/BossHPBar"]
+color = Color(1.0, 0.1, 0.0)
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 498.0
+offset_bottom = 26.0
+
+[node name="BossHPLabel" type="Label" parent="UI/BossHPBar"]
+position = Vector2(0, 2)
+size = Vector2(500, 24)
+text = "BOSS"
+font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1)
+
+[node name="LevelCompleteLabel" type="Label" parent="UI"]
+visible = false
+position = Vector2(250, 250)
+text = "关卡完成！"
+font_size = 48
+horizontal_alignment = 1
+
+[node name="RestartHintLabel" type="Label" parent="UI"]
+visible = false
+position = Vector2(250, 360)
+text = "Press R to Restart"
+font_size = 24
+horizontal_alignment = 1
+
+[node name="PauseLabel" type="Label" parent="UI"]
+visible = false
+position = Vector2(250, 250)
+text = "PAUSED"
+font_size = 48
+horizontal_alignment = 1
+
+[node name="VictoryLabel" type="Label" parent="UI"]
+visible = false
+position = Vector2(250, 160)
+text = "VICTORY!"
+font_size = 36
+
+[node name="UpgradePanel" type="Panel" parent="UI"]
+visible = false
+position = Vector2(150, 120)
+size = Vector2(500, 360)
+color = Color(0.1, 0.1, 0.15, 0.95)
+
+[node name="TitleLabel" type="Label" parent="UI/UpgradePanel"]
+position = Vector2(0, 15)
+size = Vector2(500, 40)
+text = "关卡完成！选择升级（按 1-5）"
+font_size = 22
+horizontal_alignment = 1
+
+[node name="PointsLabel" type="Label" parent="UI/UpgradePanel"]
+position = Vector2(0, 55)
+size = Vector2(500, 25)
+text = "可用分数: 0"
+font_size = 16
+horizontal_alignment = 1
+
+[node name="Upgrade1" type="Panel" parent="UI/UpgradePanel"]
+position = Vector2(30, 95)
+size = Vector2(440, 40)
+color = Color(0.2, 0.2, 0.3, 0.8)
+
+[node name="KeyLabel" type="Label" parent="UI/UpgradePanel/Upgrade1"]
+position = Vector2(10, 8)
+text = "[1]"
+font_size = 18
+
+[node name="NameLabel" type="Label" parent="UI/UpgradePanel/Upgrade1"]
+position = Vector2(50, 8)
+text = "火力"
+font_size = 18
+
+[node name="LevelLabel" type="Label" parent="UI/UpgradePanel/Upgrade1"]
+position = Vector2(190, 8)
+text = "Lv.0"
+font_size = 18
+
+[node name="CostLabel" type="Label" parent="UI/UpgradePanel/Upgrade1"]
+position = Vector2(280, 8)
+text = "费用: 500"
+font_size = 16
+
+[node name="Upgrade2" type="Panel" parent="UI/UpgradePanel"]
+position = Vector2(30, 140)
+size = Vector2(440, 40)
+color = Color(0.2, 0.2, 0.3, 0.8)
+
+[node name="KeyLabel" type="Label" parent="UI/UpgradePanel/Upgrade2"]
+position = Vector2(10, 8)
+text = "[2]"
+font_size = 18
+
+[node name="NameLabel" type="Label" parent="UI/UpgradePanel/Upgrade2"]
+position = Vector2(50, 8)
+text = "速度"
+font_size = 18
+
+[node name="LevelLabel" type="Label" parent="UI/UpgradePanel/Upgrade2"]
+position = Vector2(190, 8)
+text = "Lv.0"
+font_size = 18
+
+[node name="CostLabel" type="Label" parent="UI/UpgradePanel/Upgrade2"]
+position = Vector2(280, 8)
+text = "费用: 300"
+font_size = 16
+
+[node name="Upgrade3" type="Panel" parent="UI/UpgradePanel"]
+position = Vector2(30, 185)
+size = Vector2(440, 40)
+color = Color(0.2, 0.2, 0.3, 0.8)
+
+[node name="KeyLabel" type="Label" parent="UI/UpgradePanel/Upgrade3"]
+position = Vector2(10, 8)
+text = "[3]"
+font_size = 18
+
+[node name="NameLabel" type="Label" parent="UI/UpgradePanel/Upgrade3"]
+position = Vector2(50, 8)
+text = "装甲"
+font_size = 18
+
+[node name="LevelLabel" type="Label" parent="UI/UpgradePanel/Upgrade3"]
+position = Vector2(190, 8)
+text = "Lv.0"
+font_size = 18
+
+[node name="CostLabel" type="Label" parent="UI/UpgradePanel/Upgrade3"]
+position = Vector2(280, 8)
+text = "费用: 400"
+font_size = 16
+
+[node name="Upgrade4" type="Panel" parent="UI/UpgradePanel"]
+position = Vector2(30, 230)
+size = Vector2(440, 40)
+color = Color(0.2, 0.2, 0.3, 0.8)
+
+[node name="KeyLabel" type="Label" parent="UI/UpgradePanel/Upgrade4"]
+position = Vector2(10, 8)
+text = "[4]"
+font_size = 18
+
+[node name="NameLabel" type="Label" parent="UI/UpgradePanel/Upgrade4"]
+position = Vector2(50, 8)
+text = "生命"
+font_size = 18
+
+[node name="LevelLabel" type="Label" parent="UI/UpgradePanel/Upgrade4"]
+position = Vector2(190, 8)
+text = "Lv.0"
+font_size = 18
+
+[node name="CostLabel" type="Label" parent="UI/UpgradePanel/Upgrade4"]
+position = Vector2(280, 8)
+text = "费用: 300"
+font_size = 16
+
+[node name="Upgrade5" type="Panel" parent="UI/UpgradePanel"]
+position = Vector2(30, 275)
+size = Vector2(440, 40)
+color = Color(0.2, 0.2, 0.3, 0.8)
+
+[node name="KeyLabel" type="Label" parent="UI/UpgradePanel/Upgrade5"]
+position = Vector2(10, 8)
+text = "[5]"
+font_size = 18
+
+[node name="NameLabel" type="Label" parent="UI/UpgradePanel/Upgrade5"]
+position = Vector2(50, 8)
+text = "射速"
+font_size = 18
+
+[node name="LevelLabel" type="Label" parent="UI/UpgradePanel/Upgrade5"]
+position = Vector2(190, 8)
+text = "Lv.0"
+font_size = 18
+
+[node name="CostLabel" type="Label" parent="UI/UpgradePanel/Upgrade5"]
+position = Vector2(280, 8)
+text = "费用: 500"
+font_size = 16
+
+[node name="ContinueHint" type="Label" parent="UI/UpgradePanel"]
+position = Vector2(0, 325)
+size = Vector2(500, 25)
+text = "按 Enter/空格 继续下一关"
+font_size = 14
+horizontal_alignment = 1
+
+[node name="BuildMenu" type="Panel" parent="UI"]
+visible = false
+position = Vector2(550, 150)
+size = Vector2(230, 280)
+color = Color(0.1, 0.1, 0.15, 0.9)
+
+[node name="TitleLabel" type="Label" parent="UI/BuildMenu"]
+position = Vector2(0, 10)
+size = Vector2(230, 30)
+text = "建筑模式 [B]"
+font_size = 18
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="UI/BuildMenu"]
+position = Vector2(0, 38)
+size = Vector2(230, 20)
+text = "选建筑按1-3, 空格放置"
+font_size = 11
+horizontal_alignment = 1
+
+[node name="Build1" type="Panel" parent="UI/BuildMenu"]
+position = Vector2(15, 65)
+size = Vector2(200, 55)
+color = Color(0.2, 0.3, 0.5, 0.8)
+
+[node name="KeyLabel" type="Label" parent="UI/BuildMenu/Build1"]
+position = Vector2(8, 5)
+text = "[1]"
+font_size = 16
+
+[node name="NameLabel" type="Label" parent="UI/BuildMenu/Build1"]
+position = Vector2(40, 5)
+text = "自动炮塔"
+font_size = 16
+
+[node name="DescLabel" type="Label" parent="UI/BuildMenu/Build1"]
+position = Vector2(40, 28)
+text = "自动攻击附近敌人"
+font_size = 11
+
+[node name="CostLabel" type="Label" parent="UI/BuildMenu/Build1"]
+position = Vector2(8, 28)
+text = "500"
+font_size = 12
+
+[node name="Build2" type="Panel" parent="UI/BuildMenu"]
+position = Vector2(15, 128)
+size = Vector2(200, 55)
+color = Color(0.2, 0.3, 0.5, 0.8)
+
+[node name="KeyLabel" type="Label" parent="UI/BuildMenu/Build2"]
+position = Vector2(8, 5)
+text = "[2]"
+font_size = 16
+
+[node name="NameLabel" type="Label" parent="UI/BuildMenu/Build2"]
+position = Vector2(40, 5)
+text = "修复站"
+font_size = 16
+
+[node name="DescLabel" type="Label" parent="UI/BuildMenu/Build2"]
+position = Vector2(40, 28)
+text = "缓慢恢复附近坦克"
+font_size = 11
+
+[node name="CostLabel" type="Label" parent="UI/BuildMenu/Build2"]
+position = Vector2(8, 28)
+text = "300"
+font_size = 12
+
+[node name="Build3" type="Panel" parent="UI/BuildMenu"]
+position = Vector2(15, 191)
+size = Vector2(200, 55)
+color = Color(0.2, 0.3, 0.5, 0.8)
+
+[node name="KeyLabel" type="Label" parent="UI/BuildMenu/Build3"]
+position = Vector2(8, 5)
+text = "[3]"
+font_size = 16
+
+[node name="NameLabel" type="Label" parent="UI/BuildMenu/Build3"]
+position = Vector2(40, 5)
+text = "路障"
+font_size = 16
+
+[node name="DescLabel" type="Label" parent="UI/BuildMenu/Build3"]
+position = Vector2(40, 28)
+text = "坚固的防御屏障"
+font_size = 11
+
+[node name="CostLabel" type="Label" parent="UI/BuildMenu/Build3"]
+position = Vector2(8, 28)
+text = "200"
+font_size = 12
+
+[node name="ExitHint" type="Label" parent="UI/BuildMenu"]
+position = Vector2(0, 255)
+size = Vector2(230, 20)
+text = "Esc 退出建筑模式"
+font_size = 12
+horizontal_alignment = 1
+
+[node name="ControlsHint" type="Label" parent="UI"]
+position = Vector2(400, 575)
+text = "WASD/方向键:移动  空格/回车:射击  B:建筑  Esc:暂停  R:重新开始"
+font_size = 11
+horizontal_alignment = 1
+modulate = Color(0.6, 0.6, 0.6, 0.6)
+
+[node name="UIUpdater" type="Node" parent="UI"]
+script = ExtResource("2")

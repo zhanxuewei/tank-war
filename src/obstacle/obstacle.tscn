@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://obstacle_scene"]
+
+[ext_resource type="Script" path="res://src/obstacle/obstacle.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="2"]
+extents = Vector2(15, 15)
+
+[node name="Obstacle" type="StaticBody2D"]
+script = ExtResource("1")
+destructible = true
+health = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("2")
